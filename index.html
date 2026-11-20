@@ -184,7 +184,7 @@
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
             </a>
             <a class="btn btn-ghost" href="#elementos">Ver o que ele faz</a>
-            <a class="btn btn-ghost" href="#baixar">Baixar para Windows</a>
+            <a class="btn btn-ghost" id="hero-dl" href="#baixar">Baixar o Hestia</a>
           </div>
           <p class="hero-note">Grátis e open source · sem instalação · seus arquivos ficam no seu computador</p>
 
@@ -192,22 +192,21 @@
             <div class="product-bar">
               <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="product-url">hestiabim.com/app</span>
-              <span class="product-tag">Modelo 3D</span>
+              <span class="product-tag">Prancha</span>
             </div>
             <picture>
-              <source srcset="assets/modelo-3d.webp" type="image/webp" />
               <img
-                src="assets/modelo-3d.png"
+                src="assets/prancha.png"
                 width="1600"
-                height="1000"
-                alt="Interface do Hestia com um projeto de exemplo aberto no modelo 3D: paredes, portas, janelas e a divisão interna visíveis."
+                height="776"
+                alt="Prancha A-101 no Hestia: planta, cortes, elevações e a vista 3D do mesmo modelo, com o navegador de projeto aberto."
                 fetchpriority="high"
                 decoding="async"
               />
             </picture>
             <div class="product-note">
               <span class="product-dot" aria-hidden="true"></span>
-              Projeto de exemplo · modelo real aberto no Hestia
+              Projeto de exemplo · planta, cortes e 3D saem do mesmo modelo
             </div>
           </div>
 
@@ -286,28 +285,23 @@
           </div>
 
           <div class="split-media">
-            <figure class="shot reveal" data-reveal>
-              <img
-                src="assets/planta.png"
-                width="1600"
-                height="1000"
-                alt="Planta do pavimento térreo no Hestia, com paredes hachuradas, portas, janelas e o navegador de projeto."
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption><span>Planta · Térreo</span> 1:100</figcaption>
-            </figure>
-            <figure class="shot shot-small reveal" data-reveal data-delay="1">
-              <img
-                src="assets/planta-close.png"
-                width="1300"
-                height="800"
-                alt="Detalhe da planta: camadas da parede, hachura, encontro em L e arcos de abertura das portas."
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption><span>Detalhe</span> camadas · junções</figcaption>
-            </figure>
+            <div class="views" data-views>
+              <div class="views-tabs" role="tablist" aria-label="Vistas do projeto">
+                <button type="button" role="tab" class="is-on" aria-selected="true" data-view="planta">Planta</button>
+                <button type="button" role="tab" aria-selected="false" data-view="corte">Corte</button>
+                <button type="button" role="tab" aria-selected="false" data-view="elevacao">Elevação</button>
+                <button type="button" role="tab" aria-selected="false" data-view="3d">3D</button>
+                <button type="button" role="tab" aria-selected="false" data-view="prancha">Prancha</button>
+              </div>
+              <figure class="shot views-stage reveal" data-reveal>
+                <img data-view-img="planta" data-cap="Planta · Térreo 1:100" class="is-on" src="assets/planta-baixa.png" width="1600" height="774" alt="Planta do pavimento térreo no Hestia, com paredes hachuradas, portas, janelas e o navegador de projeto." loading="lazy" decoding="async" />
+                <img data-view-img="corte" data-cap="Corte A · gerado do modelo" src="assets/corte.png" width="1600" height="773" alt="Corte do projeto de exemplo no Hestia, gerado do modelo com linha oculta e cotas." loading="lazy" decoding="async" />
+                <img data-view-img="elevacao" data-cap="Elevação Sul · gerada do modelo" src="assets/elevacao.png" width="1596" height="774" alt="Elevação do projeto de exemplo no Hestia, gerada do mesmo modelo." loading="lazy" decoding="async" />
+                <img data-view-img="3d" data-cap="Modelo 3D · sombras e estilos" src="assets/3d-perspectiva.png" width="1048" height="539" alt="Modelo 3D do Hestia com sombras e cobertura de telha: paredes, janelas e portas do projeto de exemplo." loading="lazy" decoding="async" />
+                <img data-view-img="prancha" data-cap="Prancha A-101 · vistas do mesmo modelo" src="assets/prancha.png" width="1600" height="776" alt="Prancha A-101 no Hestia: planta, cortes, elevações e a vista 3D do mesmo modelo, com o navegador de projeto aberto." loading="lazy" decoding="async" />
+                <figcaption><span>Vista</span> <span data-view-cap>Planta · Térreo 1:100</span></figcaption>
+              </figure>
+            </div>
           </div>
         </div>
 
@@ -486,37 +480,95 @@
           <div class="gallery">
             <figure class="gallery-item gallery-wide reveal" data-reveal>
               <img
-                src="assets/planta.png"
+                src="assets/corte.png"
                 width="1600"
-                height="1000"
-                alt="Planta baixa no Hestia com o painel de propriedades, navegador de projeto e o projeto de exemplo desenhado."
+                height="773"
+                alt="Corte do projeto de exemplo no Hestia, gerado do modelo com linha oculta e cotas."
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption>Planta · intervalo de vista, subpavimento e projeção da cobertura</figcaption>
+              <figcaption>Corte · gerado do modelo, com linha oculta</figcaption>
             </figure>
             <figure class="gallery-item reveal" data-reveal data-delay="1">
               <img
-                src="assets/planta-close.png"
-                width="1300"
-                height="800"
-                alt="Detalhe ampliado da planta mostrando a hachura das camadas e o arco de abertura de duas portas."
+                src="assets/elevacao.png"
+                width="1596"
+                height="774"
+                alt="Elevação do projeto de exemplo no Hestia, gerada do mesmo modelo."
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption>Detalhe · camadas, junções e giro das portas</figcaption>
+              <figcaption>Elevação · gerada do mesmo modelo</figcaption>
             </figure>
             <figure class="gallery-item gallery-full reveal" data-reveal>
               <img
-                src="assets/modelo-3d-canvas.png"
-                width="1600"
-                height="1000"
-                alt="Modelo 3D do Hestia com o projeto de exemplo, janelas envidraçadas, portas e o ViewCube no canto."
+                src="assets/3d-perspectiva.png"
+                width="1048"
+                height="539"
+                alt="Modelo 3D do Hestia com sombras e cobertura de telha: paredes, janelas e portas do projeto de exemplo."
                 loading="lazy"
                 decoding="async"
               />
               <figcaption>3D · sombras, sol e estilos — o mesmo modelo da planta</figcaption>
             </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOVIDADES 0.2.5 -->
+      <section class="section" id="novidades">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow"><span class="num">+</span> Novidades da 0.2.5</p>
+            <h2>Terreno, mobília e<br />vistas lado a lado.</h2>
+            <p class="lede">
+              Além do edifício, a versão atual traz o que faltava para o projeto sair do papel: terreno e lote,
+              móveis, pintura de faces e materiais com textura.
+            </p>
+          </header>
+
+          <div class="cards">
+            <article class="card reveal" data-reveal>
+              <div class="card-top"><span>01</span></div>
+              <h3>Terreno e lote</h3>
+              <p>Terreno por pontos, curvas de nível e linhas de quebra, com corte, aterro e volumes. Lote com rumos, linhas de propriedade e tabela de índices.</p>
+              <p class="card-tag">curvas de nível · corte e aterro · lote</p>
+            </article>
+
+            <article class="card reveal" data-reveal data-delay="1">
+              <div class="card-top"><span>02</span></div>
+              <h3>Vistas lado a lado</h3>
+              <p>Planta, 3D, cortes, elevações e pranchas em até quatro painéis. Cada painel escolhe a sua vista e o seu estilo visual, sem alterar o projeto.</p>
+              <p class="card-tag">até 4 painéis · estilo por painel</p>
+            </article>
+
+            <article class="card reveal" data-reveal data-delay="2">
+              <div class="card-top"><span>03</span></div>
+              <h3>Móveis paramétricos</h3>
+              <p>Mesas, cadeiras, sofás, camas, cozinha, dormitório e banheiro, com dimensões e acabamentos ajustáveis. Importe móveis em .skp, .glb, .obj, .fbx e outros.</p>
+              <p class="card-tag">encaixe na parede · orçamento de peças</p>
+            </article>
+
+            <article class="card reveal" data-reveal>
+              <div class="card-top"><span>04</span></div>
+              <h3>Pintura de faces</h3>
+              <p>Pinte paredes, pisos e lajes direto no 3D. No estúdio 2D, desenhe regiões, relevos, ripados e importe um DXF sobre a face, com quantitativos por material.</p>
+              <p class="card-tag">regiões · relevos · ripados · vidro</p>
+            </article>
+
+            <article class="card reveal" data-reveal data-delay="1">
+              <div class="card-top"><span>05</span></div>
+              <h3>Materiais com textura</h3>
+              <p>Navegador de materiais com prévia em 3D, 40 materiais padrão e texturas básicas de madeira, tijolo, mármore e granito, com textura triplanar.</p>
+              <p class="card-tag">40 materiais · prévia 3D · triplanar</p>
+            </article>
+
+            <article class="card reveal" data-reveal data-delay="2">
+              <div class="card-top"><span>06</span></div>
+              <h3>Localização real</h3>
+              <p>Coordenadas E/N, altitude da cota zero e norte verdadeiro. Com localização, as cotas de coordenada e de elevação mostram valores reais.</p>
+              <p class="card-tag">E/N · altitude · norte verdadeiro</p>
+            </article>
           </div>
         </div>
       </section>
@@ -606,6 +658,12 @@
                   <li>CAD importado (DXF) com seleção, gerenciador e captura nas linhas e vértices</li>
                   <li>Desfazer/refazer, autosave e migração de arquivo</li>
                   <li>3D com sombras, sol, estilos, ViewCube e pontos de vista salvos; níveis preparados em segundo plano</li>
+                  <li>Terreno com curvas de nível, corte e aterro, e lote com índices; importação DXF/CSV e IFC/DXF de saída</li>
+                  <li>Vistas em até 4 painéis lado a lado, cada um com estilo visual próprio</li>
+                  <li>Móveis paramétricos e importação de .skp, .glb, .obj, .fbx e outros</li>
+                  <li>Pintura de faces e estúdio 2D com regiões, relevos, ripados e DXF sobre a face</li>
+                  <li>Materiais com navegador, prévia 3D e texturas básicas; localização E/N e norte verdadeiro</li>
+                  <li>Instaladores para Windows, Linux (AppImage, .deb, .rpm) e macOS (experimental)</li>
                 </ul>
               </div>
 
@@ -617,7 +675,8 @@
                   <li>DWG e CAD vinculado; o DXF entra como referência</li>
                   <li>Ocultar por filtro e ocultar elementos na prancha</li>
                   <li>Colaboração em tempo real</li>
-                  <li>Plugins, scripting e famílias paramétricas</li>
+                  <li>Plugins e scripting</li>
+                  <li>Famílias paramétricas completas (o editor de móveis ainda é experimental)</li>
                   <li>Render fotorrealista e geração de layout por IA</li>
                 </ul>
                 <p class="plate-note">
@@ -637,42 +696,62 @@
         <div class="wrap">
           <header class="section-head">
             <p class="eyebrow">Baixar</p>
-            <h2>Instale no Windows.<br /><em>Ou abra no navegador.</em></h2>
+            <h2>Instale no seu sistema.<br /><em>Ou abra no navegador.</em></h2>
             <p class="lede">
-              O instalador se atualiza sozinho: ao abrir o Hestia, ele avisa quando há uma versão nova e
-              instala sem você baixar nada de novo.
+              Instaladores para Windows, Linux e macOS. No Windows e no Linux (AppImage), o Hestia avisa quando
+              há uma versão nova e atualiza sem você baixar nada de novo.
             </p>
           </header>
 
           <div class="dl-grid">
             <article class="dl-latest" data-dl-latest>
               <p class="dl-badge"><span class="pulse" aria-hidden="true"></span> Última versão</p>
-              <h3 class="dl-version" data-dl-version>Hestia</h3>
-              <p class="dl-date" data-dl-date>Publicada no GitHub Releases</p>
+              <h3 class="dl-version" data-dl-version>Hestia 0.2.5</h3>
+              <p class="dl-date" data-dl-date>Publicada em 18 de novembro de 2026</p>
+              <div class="dl-platforms">
+                <div class="dl-platform"><div class="dl-platform" data-os="win">
+                  <h4>Windows <span class="dl-tag">10 e 11 · 64 bits</span></h4>
+                  <div class="dl-links-btn">
+                    <a class="btn btn-solid" data-dl-asset="win" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.5/Hestia_0.2.5_x64-setup.exe">Instalador .exe <small data-dl-size="win"></small></a>
+                  </div>
+                </div>
+                <div class="dl-platform"><div class="dl-platform" data-os="linux">
+                  <h4>Linux <span class="dl-tag">x86_64</span></h4>
+                  <div class="dl-links-btn">
+                    <a class="btn btn-ghost" data-dl-asset="appimage" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.5/Hestia_0.2.5_amd64.AppImage">AppImage <small data-dl-size="appimage"></small></a>
+                    <a class="btn btn-ghost" data-dl-asset="deb" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.5/Hestia_0.2.5_amd64.deb">.deb <small>Ubuntu, Debian</small></a>
+                    <a class="btn btn-ghost" data-dl-asset="rpm" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.5/Hestia-0.2.5-1.x86_64.rpm">.rpm <small>Fedora</small></a>
+                  </div>
+                </div>
+                <div class="dl-platform"><div class="dl-platform" data-os="mac">
+                  <h4>macOS <span class="dl-tag">experimental</span></h4>
+                  <div class="dl-links-btn">
+                    <a class="btn btn-ghost" data-dl-asset="dmg" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.5/Hestia_0.2.5_universal.dmg">.dmg <small>Apple Silicon e Intel</small></a>
+                  </div>
+                </div>
+              </div>
               <div class="dl-actions">
-                <a
-                  class="btn btn-solid"
-                  data-dl-installer
-                  href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/latest"
-                  >Baixar para Windows <small data-dl-size></small></a
-                >
                 <a
                   class="btn btn-ghost"
                   data-dl-notes
-                  href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/latest"
+                  href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/tag/v0.2.5"
                   target="_blank"
                   rel="noopener"
                   >Notas da versão</a
                 >
               </div>
               <ul class="dl-facts">
-                <li>Windows 10 e 11, 64 bits. Grátis e open source (MIT).</li>
+                <li>Grátis e open source (MIT).</li>
                 <li>
-                  O Windows pode mostrar “O Windows protegeu o computador” na primeira instalação, porque o
-                  instalador ainda não tem certificado de código: clique em <em>Mais informações</em> e
-                  depois em <em>Executar assim mesmo</em>.
+                  Windows: se aparecer “O Windows protegeu o computador”, clique em <em>Mais informações</em> e
+                  depois em <em>Executar assim mesmo</em>. O instalador ainda não tem certificado de código.
                 </li>
-                <li>Linux e macOS: use o <a href="app/">Hestia no navegador</a> por enquanto.</li>
+                <li>Linux: o AppImage roda sem instalar. Use o .deb no Ubuntu/Debian e o .rpm no Fedora.</li>
+                <li>
+                  macOS: versão experimental, ainda não testada em Mac real. Na primeira abertura, clique com o
+                  botão direito no app e escolha <em>Abrir</em>. Se algo falhar, <a href="https://github.com/engdennylsonsantos-cloud/Hestia/issues" target="_blank" rel="noopener">abra uma issue</a>.
+                </li>
+                <li>Qualquer sistema: <a href="app/">Hestia no navegador</a>, sem instalar.</li>
               </ul>
             </article>
 
@@ -736,8 +815,8 @@
             <details>
               <summary><span>Preciso instalar alguma coisa?</span><i aria-hidden="true"></i></summary>
               <p>
-                Não. O Hestia roda no navegador. Chrome, Edge ou Firefox recentes funcionam; quanto melhor a
-                GPU, mais fluido o 3D. Não há instalador, licença de máquina nem dependência de sistema.
+                Não é obrigatório. O Hestia roda no navegador (Chrome, Edge ou Firefox recentes); quanto melhor a
+                GPU, mais fluido o 3D. Se preferir, há instaladores para Windows e Linux, e para macOS em versão experimental.
               </p>
             </details>
             <details>
@@ -838,7 +917,7 @@
             <a href="#modelo">O modelo</a>
             <a href="#elementos">Elementos</a>
             <a href="#fluxo">Fluxo</a>
-            <a href="#baixar">Baixar para Windows</a>
+            <a href="#baixar">Baixar o Hestia</a>
             <a href="app/">Abrir o Hestia</a>
           </nav>
 

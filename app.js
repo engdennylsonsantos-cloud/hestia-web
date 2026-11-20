@@ -81,7 +81,14 @@
       return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
     };
     const mb = (bytes) => (bytes >= 1048576 ? `${Math.round(bytes / 1048576)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
-    const instalador = (r) => (r.assets || []).find((a) => /x64-setup\.exe$/i.test(a.name || '') && seguro(a.browser_download_url));
+    const ativo = (r, padrao) => (r.assets || []).find((a) => padrao.test(a.name || '') && seguro(a.browser_download_url));
+    const PLATAFORMAS = {
+      win: /x64-setup\.exe$/i,
+      appimage: /\.AppImage$/i,
+      deb: /\.deb$/i,
+      rpm: /\.rpm$/i,
+      dmg: /\.dmg$/i,
+    };
     const rotulo = (r) => String(r.name || r.tag_name || '').replace(/^hestia\s*/i, '') || String(r.tag_name || '');
 
     const linha = (r) => {
@@ -100,11 +107,12 @@
       data.textContent = dataBr(r.published_at || r.created_at);
       const links = document.createElement('span');
       links.className = 'dl-links';
-      const exe = instalador(r);
-      if (exe) {
+      for (const [chave, rot] of [['win', 'Windows'], ['appimage', 'Linux'], ['dmg', 'macOS']]) {
+        const arq = ativo(r, PLATAFORMAS[chave]);
+        if (!arq) continue;
         const a = document.createElement('a');
-        a.href = exe.browser_download_url;
-        a.textContent = `Windows · ${mb(exe.size)}`;
+        a.href = arq.browser_download_url;
+        a.textContent = `${rot} · ${mb(arq.size)}`;
         links.appendChild(a);
       }
       if (seguro(r.html_url)) {
@@ -131,14 +139,17 @@
       if (titulo) titulo.textContent = `Hestia ${ultima.tag_name}`;
       const data = el('[data-dl-date]');
       if (data) data.textContent = dataBr(ultima.published_at || ultima.created_at);
-      const exe = instalador(ultima);
-      const botao = el('[data-dl-installer]');
-      if (botao && exe) {
-        botao.href = exe.browser_download_url;
-        const tam = el('[data-dl-size]');
-        if (tam) tam.textContent = `· ${mb(exe.size)}`;
-      } else if (botao) {
-        botao.href = `${BASE}releases/latest`;
+      for (const [chave, padrao] of Object.entries(PLATAFORMAS)) {
+        const link = el(`[data-dl-asset="${chave}"]`);
+        if (!link) continue;
+        const arq = ativo(ultima, padrao);
+        if (arq) {
+          link.href = arq.browser_download_url;
+          const tam = el(`[data-dl-size="${chave}"]`);
+          if (tam) tam.textContent = `· ${mb(arq.size)}`;
+        } else {
+          link.href = `${BASE}releases/latest`;
+        }
       }
       const notas = el('[data-dl-notes]');
       if (notas && seguro(ultima.html_url)) notas.href = ultima.html_url;
@@ -183,4 +194,94 @@
         /* mantém a última versão conhecida escrita no HTML */
       });
   })();
+})();
+
+
+/* Destaques: sistema do visitante, troca de vistas, brilho nos cards e inclinação da capa */
+(() => {
+  const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ua = navigator.userAgent || '';
+  const uad = navigator.userAgentData;
+  const plataforma = (uad && uad.platform) || navigator.platform || '';
+  const movel = /Android|iPhone|iPad|iPod/i.test(ua) || Boolean(uad && uad.mobile);
+  const sistema = movel
+    ? 'movel'
+    : /Win/i.test(plataforma) || /Windows/i.test(ua)
+      ? 'win'
+      : /Mac/i.test(plataforma) || /Macintosh/i.test(ua)
+        ? 'mac'
+        : /Linux|X11/i.test(ua)
+          ? 'linux'
+          : null;
+
+  const rotulos = { win: 'Baixar para Windows', mac: 'Baixar para macOS', linux: 'Baixar para Linux', movel: 'Ver downloads' };
+  const heroDl = document.getElementById('hero-dl');
+  if (heroDl && sistema && rotulos[sistema]) heroDl.textContent = rotulos[sistema];
+
+  const secao = document.getElementById('baixar');
+  if (secao && sistema) {
+    const grade = secao.querySelector('.dl-platforms');
+    if (sistema === 'movel') {
+      const dl = secao.querySelector('.dl-grid');
+      if (dl) {
+        const aviso = document.createElement('p');
+        aviso.className = 'dl-mobile';
+        aviso.textContent = 'Você está no celular. Os instaladores são para computador; a visualização funciona aqui, e a edição é melhor no computador.';
+        dl.before(aviso);
+      }
+    } else if (grade) {
+      const alvo = grade.querySelector(`[data-os="${sistema}"]`);
+      if (alvo) {
+        alvo.classList.add('is-recommended');
+        const selo = document.createElement('span');
+        selo.className = 'dl-rec';
+        selo.textContent = 'Recomendado para você';
+        alvo.querySelector('h4').appendChild(selo);
+        grade.prepend(alvo);
+      }
+    }
+  }
+
+  const vistas = document.querySelector('[data-views]');
+  if (vistas) {
+    const botoes = vistas.querySelectorAll('[data-view]');
+    const imagens = vistas.querySelectorAll('[data-view-img]');
+    const legenda = vistas.querySelector('[data-view-cap]');
+    const ativar = (nome) => {
+      botoes.forEach((b) => {
+        const on = b.dataset.view === nome;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      imagens.forEach((i) => i.classList.toggle('is-on', i.dataset.viewImg === nome));
+      const img = vistas.querySelector(`[data-view-img="${nome}"]`);
+      if (legenda && img) legenda.textContent = img.dataset.cap || '';
+    };
+    botoes.forEach((b) => b.addEventListener('click', () => ativar(b.dataset.view)));
+  }
+
+  if (reduzir || !window.matchMedia('(hover: hover)').matches) return;
+
+  document.querySelectorAll('.card, .dl-latest, .dl-card, .plate').forEach((c) => {
+    c.classList.add('spot');
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      c.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  const capa = document.querySelector('.product');
+  const foto = capa && capa.querySelector('picture');
+  if (foto) {
+    capa.addEventListener('pointermove', (e) => {
+      const r = capa.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      foto.style.transform = `perspective(1400px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+    });
+    capa.addEventListener('pointerleave', () => {
+      foto.style.transform = '';
+    });
+  }
 })();

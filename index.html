@@ -73,6 +73,8 @@
         ]
       }
     </script>
+    
+
     <!-- Cookies: Consent Mode v2 começa negado; consent.js coleta a escolha. -->
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -112,6 +114,8 @@
         </a>
 
         <nav class="nav" aria-label="Principal">
+          <a href="#desktop">Desktop</a>
+          <a href="#atmosfera">Atmosfera</a>
           <a href="#modelo">O modelo</a>
           <a href="#elementos">Elementos</a>
           <a href="#fluxo">Fluxo</a>
@@ -135,8 +139,9 @@
               />
             </svg>
           </a>
-          <a class="btn btn-small btn-solid" href="app/">
-            Abrir o Hestia
+          <a class="btn btn-small btn-ghost" href="app/">Abrir o Hestia</a>
+          <a class="btn btn-small btn-solid" href="#baixar">
+            Baixar o desktop
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
           </a>
           <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-btn>
@@ -148,14 +153,17 @@
 
     <div class="mobile-menu" data-mobile-menu hidden>
       <nav class="wrap" aria-label="Menu móvel">
-        <a href="#modelo">O modelo</a>
+        <a href="#desktop">Desktop</a>
+        <a href="#atmosfera">Atmosfera</a>
+          <a href="#modelo">O modelo</a>
         <a href="#elementos">Elementos</a>
         <a href="#fluxo">Fluxo</a>
         <a href="#open-source">Open source</a>
         <a href="#baixar">Baixar</a>
         <a href="#perguntas">Perguntas</a>
         <a href="https://github.com/engdennylsonsantos-cloud/Hestia" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn btn-solid" href="app/">Abrir o Hestia</a>
+        <a class="btn btn-ghost" href="app/">Abrir o Hestia</a>
+        <a class="btn btn-solid" href="#baixar">Baixar o desktop</a>
       </nav>
     </div>
 
@@ -167,31 +175,34 @@
         <div class="wrap">
           <p class="eyebrow hero-eyebrow">
             <span class="pulse" aria-hidden="true"></span>
-            BIM open source · direto no navegador
+            BIM open source · versão 0.2.8 · render só no desktop
           </p>
           <h1 class="hero-title">
             A obra inteira,<br />
             <em>em um só modelo.</em>
           </h1>
           <p class="hero-lede">
-            O Hestia é um BIM open source que roda no navegador. Paredes, aberturas, pisos, lajes,
+            O Hestia é um BIM open source para o desktop e o navegador. Paredes, aberturas, pisos, lajes,
             telhados, escadas, rampas, ambientes e forros vivem no mesmo modelo — e a planta, o corte, o 3D
             e a prancha saem todos dele. Importe IFC ou DXF e comece de um modelo existente.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-solid" href="app/">
+            <a class="btn btn-solid" href="#baixar">
+              Baixar o desktop
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+            </a>
+            <a class="btn btn-ghost" href="app/">
               Abrir o Hestia
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
             </a>
             <a class="btn btn-ghost" href="#elementos">Ver o que ele faz</a>
-            <a class="btn btn-ghost" id="hero-dl" href="#baixar">Baixar o Hestia</a>
           </div>
-          <p class="hero-note">Grátis e open source · sem instalação · seus arquivos ficam no seu computador</p>
+          <p class="hero-note">Grátis e open source · no navegador ou no desktop (o render é só no desktop) · seus arquivos ficam no seu computador</p>
 
           <div class="product reveal" data-reveal>
             <div class="product-bar">
               <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="product-url">hestiabim.com/app</span>
+              <span class="product-url">Hestia desktop</span>
               <span class="product-tag">Prancha</span>
             </div>
             <picture>
@@ -212,7 +223,7 @@
 
           <ul class="hero-meta" aria-label="Características principais">
             <li>Grátis e open source</li>
-            <li>Roda no navegador</li>
+            <li>Desktop e navegador</li>
             <li>IFC4 · DXF · PDF · CSV</li>
           </ul>
         </div>
@@ -225,6 +236,110 @@
           <span>Paredes</span><i></i><span>Aberturas</span><i></i><span>Pisos</span><i></i><span>Lajes</span><i></i><span>Telhados</span><i></i><span>Escadas</span><i></i><span>Rampas</span><i></i><span>Ambientes</span><i></i><span>Forros</span><i></i><span>Anotações</span><i></i><span>Grades</span><i></i><span>Pranchas</span><i></i>
         </div>
       </div>
+
+      <!-- POR QUE O DESKTOP -->
+      <section class="section" id="desktop">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow"><span class="num">★</span> Por que o desktop</p>
+            <h2>Mais recursos<br /><em>no aplicativo.</em></h2>
+            <p class="lede">
+              A versão web é ótima para conhecer o Hestia sem instalar nada. O aplicativo para desktop tem o que
+              o navegador ainda não tem, a começar pelo render.
+            </p>
+          </header>
+
+          <div class="cards">
+            <article class="card reveal" data-reveal>
+              <div class="card-top"><span>01</span></div>
+              <h3>Render com imagem final</h3>
+              <p>Captura em blocos que aparece na tela enquanto avança, com a cor e o brilho da imagem final, redução de ruído embutida e níveis Rascunho, Boa, Alta e Máxima. Disponível só no desktop.</p>
+              <p class="card-tag">só no desktop · blocos · redução de ruído</p>
+            </article>
+            <article class="card reveal" data-reveal data-delay="1">
+              <div class="card-top"><span>02</span></div>
+              <h3>Prévia em tempo real</h3>
+              <p>Céu, nuvens, sol, sombras e luz rebatida, com interiores que não escurecem ao abrir ou editar.</p>
+              <p class="card-tag">céu · sol · luz rebatida</p>
+            </article>
+            <article class="card reveal" data-reveal data-delay="2">
+              <div class="card-top"><span>03</span></div>
+              <h3>Colaboração na rede local</h3>
+              <p>O aplicativo abre um servidor embutido para trabalhar em vários na mesma rede, além do convite P2P.</p>
+              <p class="card-tag">servidor embutido · rede local</p>
+            </article>
+            <article class="card reveal" data-reveal>
+              <div class="card-top"><span>04</span></div>
+              <h3>Atualiza sozinho</h3>
+              <p>O Hestia avisa quando há versão nova e atualiza sem você baixar nada de novo.</p>
+              <p class="card-tag">Windows · Linux AppImage</p>
+            </article>
+          </div>
+
+          <div class="hero-actions" style="margin-top:40px">
+            <a class="btn btn-solid" href="#baixar">
+              Baixar o desktop
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+            </a>
+            <a class="btn btn-ghost" href="app/">Abrir o Hestia no navegador</a>
+          </div>
+          <p class="hero-note">No navegador o render ainda não está disponível.</p>
+        </div>
+      </section>
+
+      <!-- ATMOSFERA -->
+      <section class="section" id="atmosfera">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow"><span class="num">☼</span> Atmosfera do render · desktop</p>
+            <h2>Controle a hora do dia<br /><em>e a época do ano.</em></h2>
+            <p class="lede">
+              O sol do render não é uma luz solta: ele é calculado a partir do lugar, da data e da hora do
+              projeto. Mude a hora ou a data e o sol, as sombras e o céu mudam junto.
+            </p>
+          </header>
+
+          <div class="cards">
+            <article class="card reveal" data-reveal>
+              <div class="card-top"><span>01</span></div>
+              <h3>Hora do dia</h3>
+              <p>Deslizador de 0 a 24 h no painel Render, com a elevação e o azimute do sol naquele instante. O projeto grava a hora ao soltar. Na própria vista do render, Shift + botão direito e arrastar na horizontal muda a hora sem abrir o painel.</p>
+              <p class="card-tag">0–24 h · elevação · azimute</p>
+            </article>
+            <article class="card reveal" data-reveal data-delay="1">
+              <div class="card-top"><span>02</span></div>
+              <h3>Época do ano</h3>
+              <p>A época do ano é a data local do projeto. Trocar a data muda a trajetória do sol: o ângulo ao meio-dia e a janela entre o nascer e o pôr do sol, que o painel mostra. Verão e inverno dão sombras e horários diferentes para a mesma fachada.</p>
+              <p class="card-tag">data local · nascer e pôr do sol</p>
+            </article>
+            <article class="card reveal" data-reveal data-delay="2">
+              <div class="card-top"><span>03</span></div>
+              <h3>Lugar e norte reais</h3>
+              <p>Latitude, longitude, fuso e norte verdadeiro vêm da Localização do projeto, em coordenadas geográficas ou UTM. Defina o norte na planta e o sol bate do lado certo da casa.</p>
+              <p class="card-tag">latitude · fuso · norte verdadeiro</p>
+            </article>
+            <article class="card reveal" data-reveal>
+              <div class="card-top"><span>04</span></div>
+              <h3>Estudo solar</h3>
+              <p>Um botão percorre o dia do nascer ao pôr do sol em cerca de 10 segundos, com opção de repetir, para ver como a luz entra nos ambientes. A hora também pode ser animada no vídeo.</p>
+              <p class="card-tag">nascer ao pôr · repetição · vídeo</p>
+            </article>
+            <article class="card reveal" data-reveal data-delay="1">
+              <div class="card-top"><span>05</span></div>
+              <h3>Clima automático</h3>
+              <p>Com ele ligado, a cobertura de nuvens, a variedade e os cirros acompanham a hora, a data e a latitude. Os valores manuais viram a base de partida.</p>
+              <p class="card-tag">hora · data · latitude</p>
+            </article>
+            <article class="card reveal" data-reveal data-delay="2">
+              <div class="card-top"><span>06</span></div>
+              <h3>Nuvens, vento e névoa</h3>
+              <p>Cobertura, variedade, cirros, altura e espessura das nuvens; força e direção do vento, que move nuvens e névoa; densidade e altura da névoa, na seção Céu e atmosfera.</p>
+              <p class="card-tag">nuvens · vento · névoa</p>
+            </article>
+          </div>
+          <p class="hero-note">O controle de atmosfera faz parte do render, disponível só no desktop.</p>
+        </div>
+      </section>
 
       <!-- 01 · UM MODELO -->
       <section class="section" id="modelo">
@@ -310,7 +425,7 @@
             <li><strong>10</strong><span>elementos do projeto</span></li>
             <li><strong>2D + 3D</strong><span>a partir do mesmo modelo</span></li>
             <li><strong>1</strong><span>arquivo .hestia.json</span></li>
-            <li><strong>0</strong><span>nada para instalar</span></li>
+            <li><strong>3</strong><span>sistemas: Windows, Linux e macOS</span></li>
           </ul>
         </div>
       </section>
@@ -515,19 +630,56 @@
         </div>
       </section>
 
-      <!-- NOVIDADES 0.2.5 -->
+      <!-- NOVIDADES 0.2.8 -->
       <section class="section" id="novidades">
         <div class="wrap">
           <header class="section-head">
-            <p class="eyebrow"><span class="num">+</span> Novidades da 0.2.5</p>
-            <h2>Terreno, mobília e<br />vistas lado a lado.</h2>
+            <p class="eyebrow"><span class="num">+</span> Novidades da 0.2.8</p>
+            <h2>Render, norte e<br />criador de móveis.</h2>
             <p class="lede">
-              Além do edifício, a versão atual traz o que faltava para o projeto sair do papel: terreno e lote,
-              móveis, pintura de faces e materiais com textura.
+              A 0.2.8 traz de volta o render, com imagem final em blocos e redução de ruído, e junta o que veio
+              nas versões anteriores: criador de móveis, colaboração, terreno e vistas lado a lado.
             </p>
           </header>
 
           <div class="cards">
+            <article class="card reveal" data-reveal>
+              <div class="card-top"><span>0.2.8</span></div>
+              <h3>Render (desktop)</h3>
+              <p>Prévia em tempo real e imagem final em blocos, com redução de ruído Intel Open Image Denoise e níveis de qualidade com tempo estimado.</p>
+              <p class="card-tag">só no desktop</p>
+            </article>
+            <article class="card reveal" data-reveal data-delay="1">
+              <div class="card-top"><span>0.2.8</span></div>
+              <h3>Localização e norte</h3>
+              <p>Coordenadas UTM e geográficas com fuso automático, ferramenta Definir norte e seta norte na planta.</p>
+              <p class="card-tag">UTM · norte · painel Sol</p>
+            </article>
+            <article class="card reveal" data-reveal data-delay="2">
+              <div class="card-top"><span>0.2.8</span></div>
+              <h3>Linhas de detalhe com tipos</h3>
+              <p>Linha de detalhe como família: peso, cor e padrão por tipo, e comprimento escrito sobre a linha.</p>
+              <p class="card-tag">tipos · padrões · comprimento</p>
+            </article>
+            <article class="card reveal" data-reveal>
+              <div class="card-top"><span>0.2.7</span></div>
+              <h3>Criador de componentes</h3>
+              <p>Armários, roupeiros e balcões com portas, gavetas, ferragens por imagem, lista de corte e plano de chapa. Esquadrias com forma e elevações automáticas.</p>
+              <p class="card-tag">lista de corte · plano de chapa</p>
+            </article>
+            <article class="card reveal" data-reveal data-delay="1">
+              <div class="card-top"><span>0.2.6</span></div>
+              <h3>Colaboração em tempo real</h3>
+              <p>Vários usuários no mesmo projeto, com sala de espera, bloqueio por elemento e desfazer por autor. Experimental.</p>
+              <p class="card-tag">P2P · rede local · relay opcional</p>
+            </article>
+            <article class="card reveal" data-reveal data-delay="2">
+              <div class="card-top"><span>0.2.6</span></div>
+              <h3>Telhado côncavo e níveis</h3>
+              <p>Telhados em L e U com cumeeiras mais robustas, e paredes de níveis diferentes que se unem.</p>
+              <p class="card-tag">telhado côncavo · junção entre níveis</p>
+            </article>
+
             <article class="card reveal" data-reveal>
               <div class="card-top"><span>01</span></div>
               <h3>Terreno e lote</h3>
@@ -663,6 +815,9 @@
                   <li>Móveis paramétricos e importação de .skp, .glb, .obj, .fbx e outros</li>
                   <li>Pintura de faces e estúdio 2D com regiões, relevos, ripados e DXF sobre a face</li>
                   <li>Materiais com navegador, prévia 3D e texturas básicas; localização E/N e norte verdadeiro</li>
+                  <li>Render com imagem final e redução de ruído (desktop)</li>
+                  <li>Colaboração em tempo real (experimental) e suplementos .hestiapkg</li>
+                  <li>Criador de componentes com lista de corte e plano de chapa</li>
                   <li>Instaladores para Windows, Linux (AppImage, .deb, .rpm) e macOS (experimental)</li>
                 </ul>
               </div>
@@ -674,10 +829,9 @@
                   <li>Mapeamento nativo completo de IFC — telhados, escadas e rampas podem entrar como geometria genérica</li>
                   <li>DWG e CAD vinculado; o DXF entra como referência</li>
                   <li>Ocultar por filtro e ocultar elementos na prancha</li>
-                  <li>Colaboração em tempo real</li>
-                  <li>Plugins e scripting</li>
+                  <li>Render no navegador (por enquanto só no desktop)</li>
                   <li>Famílias paramétricas completas (o editor de móveis ainda é experimental)</li>
-                  <li>Render fotorrealista e geração de layout por IA</li>
+                  <li>Geração de layout por IA</li>
                 </ul>
                 <p class="plate-note">
                   A versão atual cobre paredes, aberturas, pisos, lajes, telhados, escadas, rampas, ambientes,
@@ -696,7 +850,7 @@
         <div class="wrap">
           <header class="section-head">
             <p class="eyebrow">Baixar</p>
-            <h2>Instale no seu sistema.<br /><em>Ou abra no navegador.</em></h2>
+            <h2>Baixe o desktop.<br /><em>Ou teste no navegador.</em></h2>
             <p class="lede">
               Instaladores para Windows, Linux e macOS. No Windows e no Linux (AppImage), o Hestia avisa quando
               há uma versão nova e atualiza sem você baixar nada de novo.
@@ -706,27 +860,27 @@
           <div class="dl-grid">
             <article class="dl-latest" data-dl-latest>
               <p class="dl-badge"><span class="pulse" aria-hidden="true"></span> Última versão</p>
-              <h3 class="dl-version" data-dl-version>Hestia 0.2.5</h3>
-              <p class="dl-date" data-dl-date>Publicada em 18 de novembro de 2026</p>
+              <h3 class="dl-version" data-dl-version>Hestia 0.2.8</h3>
+              <p class="dl-date" data-dl-date>Publicada em dezembro de 2026</p>
               <div class="dl-platforms">
                 <div class="dl-platform"><div class="dl-platform" data-os="win">
                   <h4>Windows <span class="dl-tag">10 e 11 · 64 bits</span></h4>
                   <div class="dl-links-btn">
-                    <a class="btn btn-solid" data-dl-asset="win" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.5/Hestia_0.2.5_x64-setup.exe">Instalador .exe <small data-dl-size="win"></small></a>
+                    <a class="btn btn-solid" data-dl-asset="win" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.8/Hestia_0.2.8_x64-setup.exe">Instalador .exe <small data-dl-size="win"></small></a>
                   </div>
                 </div>
                 <div class="dl-platform"><div class="dl-platform" data-os="linux">
                   <h4>Linux <span class="dl-tag">x86_64</span></h4>
                   <div class="dl-links-btn">
-                    <a class="btn btn-ghost" data-dl-asset="appimage" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.5/Hestia_0.2.5_amd64.AppImage">AppImage <small data-dl-size="appimage"></small></a>
-                    <a class="btn btn-ghost" data-dl-asset="deb" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.5/Hestia_0.2.5_amd64.deb">.deb <small>Ubuntu, Debian</small></a>
-                    <a class="btn btn-ghost" data-dl-asset="rpm" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.5/Hestia-0.2.5-1.x86_64.rpm">.rpm <small>Fedora</small></a>
+                    <a class="btn btn-ghost" data-dl-asset="appimage" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.8/Hestia_0.2.8_amd64.AppImage">AppImage <small data-dl-size="appimage"></small></a>
+                    <a class="btn btn-ghost" data-dl-asset="deb" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.8/Hestia_0.2.8_amd64.deb">.deb <small>Ubuntu, Debian</small></a>
+                    <a class="btn btn-ghost" data-dl-asset="rpm" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.8/Hestia-0.2.8-1.x86_64.rpm">.rpm <small>Fedora</small></a>
                   </div>
                 </div>
                 <div class="dl-platform"><div class="dl-platform" data-os="mac">
                   <h4>macOS <span class="dl-tag">experimental</span></h4>
                   <div class="dl-links-btn">
-                    <a class="btn btn-ghost" data-dl-asset="dmg" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.5/Hestia_0.2.5_universal.dmg">.dmg <small>Apple Silicon e Intel</small></a>
+                    <a class="btn btn-ghost" data-dl-asset="dmg" href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/download/v0.2.8/Hestia_0.2.8_universal.dmg">.dmg <small>Apple Silicon e Intel</small></a>
                   </div>
                 </div>
               </div>
@@ -734,7 +888,7 @@
                 <a
                   class="btn btn-ghost"
                   data-dl-notes
-                  href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/tag/v0.2.5"
+                  href="https://github.com/engdennylsonsantos-cloud/Hestia/releases/tag/v0.2.8"
                   target="_blank"
                   rel="noopener"
                   >Notas da versão</a
@@ -758,8 +912,8 @@
             <aside class="dl-side">
               <div class="dl-card">
                 <h3>Sem instalar</h3>
-                <p>Abra direto numa aba do Chrome ou do Edge, sem cadastro.</p>
-                <a class="btn btn-ghost btn-small" href="app/">Abrir o Hestia</a>
+                <p>Abra direto numa aba do Chrome ou do Edge, sem cadastro. O render ainda não está disponível no navegador; para tê-lo, use o desktop.</p>
+                <a class="btn btn-ghost btn-small" href="app/">Abrir no navegador</a>
               </div>
 
               <div class="dl-card">
@@ -779,16 +933,17 @@
         <div class="cta-glow" aria-hidden="true"></div>
         <div class="wrap cta-inner">
           <p class="eyebrow"><span class="num">07</span> Comece agora</p>
-          <h2>Coloque seu projeto<br /><em>no navegador.</em></h2>
+          <h2>Leve seu projeto<br /><em>para o desktop.</em></h2>
           <p class="lede">
-            Abra o Hestia, desenhe o perímetro e veja o 3D aparecer enquanto você trabalha. Leva menos tempo
-            do que instalar um CAD.
+            Baixe o Hestia, desenhe o perímetro e veja o 3D aparecer enquanto você trabalha, com render de imagem
+            final disponível só no aplicativo. Prefere só experimentar? O navegador continua aberto.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-solid" href="app/">
-              Abrir o Hestia
+            <a class="btn btn-solid" href="#baixar">
+              Baixar o desktop
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
             </a>
+            <a class="btn btn-ghost" href="app/">Abrir o Hestia</a>
             <a
               class="btn btn-ghost"
               href="https://github.com/engdennylsonsantos-cloud/Hestia"
@@ -799,7 +954,7 @@
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" /></svg>
             </a>
           </div>
-          <p class="hero-note">Grátis e open source · sem cadastro · seus arquivos ficam no seu navegador</p>
+          <p class="hero-note">Grátis e open source · sem cadastro · seus arquivos ficam no seu computador</p>
         </div>
       </section>
 
@@ -815,8 +970,9 @@
             <details>
               <summary><span>Preciso instalar alguma coisa?</span><i aria-hidden="true"></i></summary>
               <p>
-                Não é obrigatório. O Hestia roda no navegador (Chrome, Edge ou Firefox recentes); quanto melhor a
-                GPU, mais fluido o 3D. Se preferir, há instaladores para Windows e Linux, e para macOS em versão experimental.
+                Não é obrigatório, mas recomendamos o desktop: ele tem o render com imagem final, que ainda não existe no
+                navegador, e atualiza sozinho. Para só conhecer, o Hestia roda no navegador (Chrome, Edge ou Firefox
+                recentes). Há instaladores para Windows e Linux, e para macOS em versão experimental.
               </p>
             </details>
             <details>
@@ -914,7 +1070,9 @@
 
           <nav class="footer-col" aria-label="Produto">
             <h3>Produto</h3>
-            <a href="#modelo">O modelo</a>
+            <a href="#desktop">Desktop</a>
+            <a href="#atmosfera">Atmosfera</a>
+          <a href="#modelo">O modelo</a>
             <a href="#elementos">Elementos</a>
             <a href="#fluxo">Fluxo</a>
             <a href="#baixar">Baixar o Hestia</a>

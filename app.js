@@ -115,15 +115,14 @@
         a.textContent = `${rot} · ${mb(arq.size)}`;
         links.appendChild(a);
       }
-      if (seguro(r.html_url)) {
-        const a = document.createElement('a');
-        a.href = r.html_url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = 'Notas';
-        links.appendChild(a);
-      }
-      li.append(nome, data, links);
+      const notas = document.createElement('a');
+      notas.className = 'dl-notas-btn';
+      notas.href = seguro(r.html_url) ? r.html_url : `${BASE}releases`;
+      notas.target = '_blank';
+      notas.rel = 'noopener';
+      notas.textContent = 'Ler notas';
+      notas.dataset.notasTag = r.tag_name;
+      li.append(nome, data, notas, links);
       return li;
     };
 
@@ -153,6 +152,8 @@
       }
       const notas = el('[data-dl-notes]');
       if (notas && seguro(ultima.html_url)) notas.href = ultima.html_url;
+      if (notas) notas.dataset.notasTag = ultima.tag_name;
+      if (window.hestiaNotas) window.hestiaNotas.registrar(publicadas);
 
       const lista = el('[data-dl-list]');
       if (!lista) return;
@@ -167,6 +168,28 @@
       }
       for (const r of anteriores) lista.appendChild(linha(r));
     };
+
+    /* Sem rede ou sem API: mostra as versões anteriores a partir das notas embutidas no HTML. */
+    const embutidas = (() => {
+      try {
+        return JSON.parse(document.getElementById('notas-embutidas')?.textContent || '{}');
+      } catch {
+        return {};
+      }
+    })();
+    const daCopia = () => {
+      const lista = el('[data-dl-list]');
+      const titulo = el('[data-dl-version]');
+      const atual = titulo ? titulo.textContent.replace(/^Hestia\s*/, '').replace(/^v?/, 'v') : '';
+      const itens = Object.entries(embutidas)
+        .filter(([tag]) => tag !== atual)
+        .sort((a, b) => new Date(b[1].data || 0) - new Date(a[1].data || 0))
+        .map(([tag, v]) => ({ tag_name: tag, name: tag, html_url: v.url, published_at: v.data, assets: [] }));
+      if (!lista || !itens.length) return;
+      lista.textContent = '';
+      for (const r of itens) lista.appendChild(linha(r));
+    };
+    daCopia();
 
     const CHAVE = 'hestia:releases';
     try {
@@ -284,4 +307,161 @@
       foto.style.transform = '';
     });
   }
+})();
+
+
+/* Notas da versão em um modal, sem sair do site.
+   O texto vem do corpo da release no GitHub (já baixado com a lista de versões) e, se a API falhar,
+   da cópia embutida no HTML. Sem nenhum dos dois, o link segue para a página da release. */
+(() => {
+  const embutidas = (() => {
+    try {
+      return JSON.parse(document.getElementById('notas-embutidas')?.textContent || '{}');
+    } catch {
+      return {};
+    }
+  })();
+  const notas = new Map(Object.entries(embutidas).map(([tag, v]) => [tag, v]));
+  const dataBr = (iso) => {
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime())
+      ? ''
+      : d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
+  };
+
+  window.hestiaNotas = {
+    registrar(releases) {
+      for (const r of releases) {
+        if (r && r.tag_name && typeof r.body === 'string' && r.body.trim()) {
+          notas.set(r.tag_name, { corpo: r.body, url: r.html_url, data: r.published_at || r.created_at });
+        }
+      }
+    },
+  };
+
+  /* Markdown mínimo e seguro: títulos, listas, negrito, itálico, código e links https. Nada de innerHTML. */
+  const inline = (pai, texto) => {
+    const re = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https:\/\/[^\s)]+\)|\*[^*\s][^*]*\*)/g;
+    let ultimo = 0;
+    for (const m of texto.matchAll(re)) {
+      if (m.index > ultimo) pai.append(texto.slice(ultimo, m.index));
+      const t = m[0];
+      let no;
+      if (t.startsWith('**')) {
+        no = document.createElement('strong');
+        no.textContent = t.slice(2, -2);
+      } else if (t.startsWith('`')) {
+        no = document.createElement('code');
+        no.textContent = t.slice(1, -1);
+      } else if (t.startsWith('[')) {
+        const fim = t.indexOf('](');
+        no = document.createElement('a');
+        no.textContent = t.slice(1, fim);
+        no.href = t.slice(fim + 2, -1);
+        no.target = '_blank';
+        no.rel = 'noopener';
+      } else {
+        no = document.createElement('em');
+        no.textContent = t.slice(1, -1);
+      }
+      pai.append(no);
+      ultimo = m.index + t.length;
+    }
+    if (ultimo < texto.length) pai.append(texto.slice(ultimo));
+  };
+
+  const renderizar = (destino, md) => {
+    destino.textContent = '';
+    let lista = null;
+    let par = null;
+    const fecha = () => {
+      lista = null;
+      par = null;
+    };
+    for (const bruta of md.replace(/\r/g, '').split('\n')) {
+      const linha = bruta.trimEnd();
+      let m;
+      if (!linha.trim()) {
+        fecha();
+      } else if ((m = /^(#{1,3})\s+(.*)$/.exec(linha))) {
+        fecha();
+        const h = document.createElement(m[1].length === 1 ? 'h2' : m[1].length === 2 ? 'h3' : 'h4');
+        inline(h, m[2]);
+        destino.appendChild(h);
+      } else if ((m = /^\s*[-*]\s+(.*)$/.exec(linha))) {
+        par = null;
+        if (!lista) {
+          lista = document.createElement('ul');
+          destino.appendChild(lista);
+        }
+        const li = document.createElement('li');
+        inline(li, m[1]);
+        lista.appendChild(li);
+      } else {
+        lista = null;
+        if (!par) {
+          par = document.createElement('p');
+          destino.appendChild(par);
+        } else {
+          par.append(' ');
+        }
+        inline(par, linha.trim());
+      }
+    }
+  };
+
+  let modal = null;
+  let abertoPor = null;
+
+  const montar = () => {
+    modal = document.createElement('div');
+    modal.className = 'notas-modal';
+    modal.hidden = true;
+    modal.innerHTML =
+      '<div class="notas-fundo" data-notas-fechar></div>' +
+      '<div class="notas-caixa" role="dialog" aria-modal="true" aria-labelledby="notas-titulo" tabindex="-1">' +
+      '<header class="notas-topo"><div><p class="notas-eyebrow" data-notas-data></p><p class="notas-titulo" id="notas-titulo">Notas da versão</p></div>' +
+      '<button type="button" class="notas-x" aria-label="Fechar" data-notas-fechar><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></header>' +
+      '<div class="notas-corpo" data-notas-corpo></div>' +
+      '<footer class="notas-pe"><a class="btn btn-ghost btn-small" data-notas-gh target="_blank" rel="noopener">Ver no GitHub ↗</a>' +
+      '<button type="button" class="btn btn-solid btn-small" data-notas-fechar>Fechar</button></footer></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', (e) => {
+      if (e.target.closest('[data-notas-fechar]')) fechar();
+    });
+  };
+
+  const fechar = () => {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove('notas-aberto');
+    if (abertoPor) abertoPor.focus();
+  };
+
+  const abrir = (tag, ancora) => {
+    const n = notas.get(tag);
+    if (!n) return false;
+    if (!modal) montar();
+    abertoPor = ancora;
+    modal.querySelector('#notas-titulo').textContent = `Hestia ${tag.replace(/^v/, '')}: notas da versão`;
+    modal.querySelector('[data-notas-data]').textContent = n.data ? `Publicada em ${dataBr(n.data)}` : 'Notas da versão';
+    const corpo = modal.querySelector('[data-notas-corpo]');
+    renderizar(corpo, n.corpo.replace(/\r/g, '').replace(/^#\s+.*\n+/, ''));
+    corpo.scrollTop = 0;
+    const gh = modal.querySelector('[data-notas-gh]');
+    gh.href = n.url || `https://github.com/engdennylsonsantos-cloud/Hestia/releases/tag/${tag}`;
+    modal.hidden = false;
+    document.documentElement.classList.add('notas-aberto');
+    modal.querySelector('.notas-caixa').focus();
+    return true;
+  };
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-notas-tag]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    if (abrir(a.dataset.notasTag, a)) e.preventDefault();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fechar();
+  });
 })();

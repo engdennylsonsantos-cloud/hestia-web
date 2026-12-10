@@ -2211,3 +2211,56 @@ code {
     transition: none;
   }
 }
+
+/* ---------- Notas da versão em modal ---------- */
+.notas-aberto { overflow: hidden; }
+.notas-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: clamp(12px, 3vw, 32px); }
+.notas-modal[hidden] { display: none; }
+.notas-fundo { position: absolute; inset: 0; background: rgba(4, 4, 6, 0.74); backdrop-filter: blur(6px); animation: notas-fade 0.2s var(--ease); }
+.notas-caixa {
+  position: relative; display: flex; flex-direction: column; width: min(760px, 100%); max-height: min(86vh, 900px);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); outline: none; animation: notas-sobe 0.28s var(--ease);
+}
+.notas-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 28px 18px; border-bottom: 1px solid var(--line-soft); }
+.notas-eyebrow { margin: 0 0 6px; font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember-2); }
+.notas-titulo { margin: 0; font-family: var(--serif); font-size: clamp(26px, 4vw, 34px); line-height: 1.1; color: var(--paper); }
+.notas-x { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--paper); cursor: pointer; }
+.notas-x:hover { background: var(--ember-soft); border-color: var(--ember); }
+.notas-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.notas-corpo { overflow-y: auto; padding: 8px 28px 24px; overscroll-behavior: contain; color: var(--paper-2); font-size: 16px; line-height: 1.6; }
+.notas-corpo h2 { margin: 28px 0 8px; font-family: var(--serif); font-weight: 400; font-size: 26px; color: var(--paper); }
+.notas-corpo h3 { margin: 26px 0 8px; font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--paper); padding-top: 18px; border-top: 1px solid var(--line-soft); }
+.notas-corpo h4 { margin: 18px 0 6px; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.notas-corpo p { margin: 0 0 12px; }
+.notas-corpo ul { margin: 0 0 12px; padding-left: 20px; }
+.notas-corpo li { margin: 0 0 8px; padding-left: 4px; }
+.notas-corpo li::marker { color: var(--ember); }
+.notas-corpo strong { color: var(--paper); font-weight: 600; }
+.notas-corpo code { font-family: var(--mono); font-size: 0.88em; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line-soft); color: var(--paper); word-break: break-word; }
+.notas-corpo a { color: var(--ember-2); }
+.notas-pe { display: flex; justify-content: space-between; gap: 12px; padding: 16px 28px; border-top: 1px solid var(--line-soft); }
+@keyframes notas-fade { from { opacity: 0; } }
+@keyframes notas-sobe { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@media (max-width: 560px) { .notas-topo, .notas-corpo, .notas-pe { padding-left: 18px; padding-right: 18px; } }
+@media (prefers-reduced-motion: reduce) { .notas-fundo, .notas-caixa { animation: none; } }
+
+/* ---------- Download: espaçamento e notas ---------- */
+.dl-platforms { gap: 30px; margin: 26px 0 8px; }
+.dl-links-btn { gap: 12px; }
+.dl-platform h4 { margin-bottom: 12px; }
+.dl-notes-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
+  margin: 30px 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.dl-notes-text h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--paper); }
+.dl-notes-text p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* Versões anteriores: nome e data, botão de notas à direita, downloads numa linha própria */
+.dl-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 16px 0; }
+.dl-list .dl-notas-btn {
+  grid-column: 2; grid-row: 1 / span 2; align-self: center; text-decoration: none;
+  padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--paper); font-size: 13px; white-space: nowrap;
+}
+.dl-list .dl-notas-btn:hover { border-color: var(--ember); background: var(--ember-soft); }
+.dl-list .dl-links { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; gap: 6px 16px; margin-top: 10px; font-size: 13px; }

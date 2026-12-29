@@ -128,7 +128,8 @@
 
     const aplicar = (releases) => {
       const publicadas = releases
-        .filter((r) => r && !r.draft && r.tag_name)
+        // Só versões do programa: páginas de recursos (ex.: recursos-hdri) também são releases no GitHub.
+        .filter((r) => r && !r.draft && /^v\d/.test(r.tag_name || ''))
         .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0));
       const estaveis = publicadas.filter((r) => !r.prerelease);
       const ultima = estaveis[0] || publicadas[0];

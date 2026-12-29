@@ -2424,3 +2424,17 @@ code {
     grid-row: 2;
   }
 }
+
+.gallery-render {
+  margin: clamp(28px, 4vw, 44px) 0 clamp(32px, 4vw, 48px);
+}
+
+.gallery-render .gallery-item:not(.gallery-full) {
+  grid-column: span 6;
+}
+
+@media (max-width: 760px) {
+  .gallery-render .gallery-item {
+    grid-column: 1 / -1 !important;
+  }
+}

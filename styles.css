@@ -2264,3 +2264,177 @@ code {
 }
 .dl-list .dl-notas-btn:hover { border-color: var(--ember); background: var(--ember-soft); }
 .dl-list .dl-links { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; gap: 6px 16px; margin-top: 10px; font-size: 13px; }
+
+/* ---------- IFC validado ---------- */
+.ifc-icone,
+.ifc-selo-icone {
+  flex: none;
+  overflow: visible;
+}
+
+.ifc-folha {
+  fill: var(--ember-soft);
+  stroke: var(--ember);
+  stroke-width: 2.5;
+}
+
+.ifc-dobra {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 2.5;
+}
+
+.ifc-icone text,
+.ifc-selo-icone text {
+  fill: var(--paper);
+  font: 600 20px var(--sans);
+  letter-spacing: 0.02em;
+}
+
+.ifc-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 12px 20px 12px 14px;
+  border: 1px solid rgba(123, 216, 143, 0.45);
+  border-radius: 14px;
+  background: rgba(123, 216, 143, 0.08);
+  color: var(--paper-2);
+  font-size: 14.5px;
+  line-height: 1.4;
+  text-align: left;
+  transition: background 0.25s var(--ease);
+}
+
+.ifc-selo:hover {
+  background: rgba(123, 216, 143, 0.15);
+}
+
+.ifc-selo b {
+  display: block;
+  color: var(--paper);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ifc-selo-icone {
+  width: 34px;
+}
+
+.ifc-painel {
+  padding: clamp(24px, 4vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.ifc-topo {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.ifc-icone {
+  width: clamp(96px, 14vw, 176px);
+}
+
+.ifc-placar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 44px 0 32px;
+}
+
+.ifc-placar div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.ifc-placar dt {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.ifc-placar dd {
+  margin: 0;
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 1.05;
+}
+
+.ifc-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ifc-lista li {
+  border-top: 1px solid var(--line);
+}
+
+.ifc-lista a {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto 120px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.ifc-ok svg {
+  display: block;
+  width: 20px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ifc-nome {
+  font-size: 18px;
+}
+
+.ifc-num {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.ifc-pdf {
+  color: var(--ember-2);
+  font-size: 14.5px;
+  text-align: right;
+}
+
+.ifc-lista a:hover .ifc-pdf,
+.ifc-nota a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ifc-nota {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .ifc-topo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ifc-placar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ifc-lista a {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+
+  .ifc-num {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+}

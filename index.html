@@ -21,7 +21,7 @@
       property="og:description"
       content="Planta, corte, 3D, prancha e PDF saem do mesmo modelo. Importe IFC e DXF, oculte/revele por vista e leve a vista 3D para a prancha. Grátis, sem instalação."
     />
-    <meta property="og:image" content="https://www.hestiabim.com/assets/og.png" />
+    <meta property="og:image" content="https://www.hestiabim.com/assets/og-casa.jpg" />
     <meta
       property="og:image:alt"
       content="Hestia: a obra inteira, em um só modelo. Interface do app com um projeto de exemplo em 3D."
@@ -34,7 +34,7 @@
       name="twitter:description"
       content="Planta, corte, 3D, prancha e PDF saem do mesmo modelo. Importe IFC e DXF, oculte/revele por vista e leve a vista 3D para a prancha. Grátis, sem instalação."
     />
-    <meta name="twitter:image" content="https://www.hestiabim.com/assets/og.png" />
+    <meta name="twitter:image" content="https://www.hestiabim.com/assets/og-casa.jpg" />
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
@@ -212,10 +212,10 @@
             </div>
             <picture>
               <img
-                src="assets/prancha.png"
+                src="assets/casa-prancha.webp"
                 width="1600"
-                height="776"
-                alt="Prancha A-101 no Hestia: planta, cortes, elevações e a vista 3D do mesmo modelo, com o navegador de projeto aberto."
+                height="1000"
+                alt="Prancha A-01 da Casa Vitrine no Hestia: implantação, corte e quadro de áreas."
                 fetchpriority="high"
                 decoding="async"
               />
@@ -503,12 +503,12 @@
                 <button type="button" role="tab" aria-selected="false" data-view="prancha">Prancha</button>
               </div>
               <figure class="shot views-stage reveal" data-reveal>
-                <img data-view-img="planta" data-cap="Planta · Térreo 1:100" class="is-on" src="assets/planta-baixa.png" width="1600" height="774" alt="Planta do pavimento térreo no Hestia, com paredes hachuradas, portas, janelas e o navegador de projeto." loading="lazy" decoding="async" />
-                <img data-view-img="corte" data-cap="Corte A · gerado do modelo" src="assets/corte.png" width="1600" height="773" alt="Corte do projeto de exemplo no Hestia, gerado do modelo com linha oculta e cotas." loading="lazy" decoding="async" />
-                <img data-view-img="elevacao" data-cap="Elevação Sul · gerada do modelo" src="assets/elevacao.png" width="1596" height="774" alt="Elevação do projeto de exemplo no Hestia, gerada do mesmo modelo." loading="lazy" decoding="async" />
-                <img data-view-img="3d" data-cap="Modelo 3D · sombras e estilos" src="assets/3d-perspectiva.png" width="1048" height="539" alt="Modelo 3D do Hestia com sombras e cobertura de telha: paredes, janelas e portas do projeto de exemplo." loading="lazy" decoding="async" />
-                <img data-view-img="prancha" data-cap="Prancha A-101 · vistas do mesmo modelo" src="assets/prancha.png" width="1600" height="776" alt="Prancha A-101 no Hestia: planta, cortes, elevações e a vista 3D do mesmo modelo, com o navegador de projeto aberto." loading="lazy" decoding="async" />
-                <figcaption><span>Vista</span> <span data-view-cap>Planta · Térreo 1:100</span></figcaption>
+                <img data-view-img="planta" data-cap="Planta · Térreo 1:75" class="is-on" src="assets/casa-planta.webp" width="1600" height="1000" alt="Planta do térreo da Casa Vitrine, com piscina, mobiliário e cotas." loading="lazy" decoding="async" />
+                <img data-view-img="corte" data-cap="Corte BB · gerado do modelo" src="assets/casa-corte.webp" width="1600" height="1000" alt="Corte transversal da Casa Vitrine pelo estar de pé-direito duplo." loading="lazy" decoding="async" />
+                <img data-view-img="elevacao" data-cap="Fachada norte · gerada do modelo" src="assets/casa-fachada.webp" width="1600" height="1000" alt="Fachada norte da Casa Vitrine, voltada para a piscina." loading="lazy" decoding="async" />
+                <img data-view-img="3d" data-cap="Modelo 3D · materiais, jardim e rua" src="assets/casa-3d.webp" width="1600" height="1000" alt="Modelo 3D da Casa Vitrine com terreno, rua, árvores e piscina." loading="lazy" decoding="async" />
+                <img data-view-img="prancha" data-cap="Prancha A-01 · implantação, corte e quadros" src="assets/casa-prancha.webp" width="1600" height="1000" alt="Prancha A-01 da Casa Vitrine: implantação, corte e quadro de áreas." loading="lazy" decoding="async" />
+                <figcaption><span>Vista</span> <span data-view-cap>Planta · Térreo 1:75</span></figcaption>
               </figure>
             </div>
           </div>
@@ -521,6 +521,57 @@
             <li><strong>1</strong><span>arquivo .hestia.json</span></li>
             <li><strong>3</strong><span>sistemas: Windows, Linux e macOS</span></li>
           </ul>
+        </div>
+      </section>
+
+      <!-- CASA VITRINE -->
+      <section class="section section-gallery" id="casa-vitrine">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow"><span class="num">★</span> Projeto de exemplo</p>
+            <h2>Uma casa completa,<br /><em>do terreno à armadura.</em></h2>
+            <p class="lede">
+              A Casa Vitrine é uma residência de dois pavimentos com cerca de 470 m² de área útil. Ela vem com o
+              Hestia, com o projeto de arquitetura e as versões estrutural e elétrica. Abra, meça, mude uma
+              parede e veja as pranchas acompanharem.
+            </p>
+          </header>
+          <ul class="stats reveal" data-reveal>
+            <li><strong>24</strong><span>ambientes em 2 pavimentos</span></li>
+            <li><strong>43</strong><span>pranchas de arquitetura e estrutura</span></li>
+            <li><strong>82</strong><span>pilares e vigas</span></li>
+            <li><strong>22</strong><span>circuitos em 2 quadros</span></li>
+          </ul>
+          <div class="gallery gallery-desenho">
+            <figure class="gallery-item gallery-wide reveal" data-reveal>
+              <img src="assets/casa-estrutura.webp" width="1600" height="1000" alt="Estrutura da Casa Vitrine isolada em 3D, com lajes, vigas, pilares, sapatas e estacas." loading="lazy" decoding="async" />
+              <figcaption>Estrutura · pilares, vigas, lajes e fundações no mesmo modelo</figcaption>
+            </figure>
+            <figure class="gallery-item reveal" data-reveal data-delay="1">
+              <img src="assets/casa-escada.webp" width="1600" height="1000" alt="Prancha de armadura da escada com planta, corte, tabela de ferros e detalhe dos ganchos." loading="lazy" decoding="async" />
+              <figcaption>Armadura da escada · corte, tabela de ferros e resumo de aço</figcaption>
+            </figure>
+            <figure class="gallery-item reveal" data-reveal>
+              <img src="assets/casa-eletrica.webp" width="1600" height="1000" alt="Planta elétrica do pavimento superior com eletrodutos em laranja e fiação por trecho." loading="lazy" decoding="async" />
+              <figcaption>Elétrica · pontos, eletrodutos e fiação do pavimento superior</figcaption>
+            </figure>
+            <figure class="gallery-item gallery-wide reveal" data-reveal data-delay="1">
+              <img src="assets/casa-quadros.webp" width="1600" height="1000" alt="Esquema de montagem dos dois quadros elétricos com os cabos coloridos." loading="lazy" decoding="async" />
+              <figcaption>Montagem dos quadros · disjuntores, barramentos e cabos por cor</figcaption>
+            </figure>
+            <figure class="gallery-item gallery-wide reveal" data-reveal>
+              <img src="assets/casa-incendio.webp" width="1600" height="1000" alt="Prancha de detalhes do preventivo: abrigo de gás, hidrante, extintores e sinalização." loading="lazy" decoding="async" />
+              <figcaption>Preventivo de incêndio · detalhes de instalação prontos para a prancha</figcaption>
+            </figure>
+            <figure class="gallery-item reveal" data-reveal data-delay="1">
+              <img src="assets/casa-prancha.webp" width="1600" height="1000" alt="Prancha A-01 da Casa Vitrine com implantação, corte e quadro de áreas." loading="lazy" decoding="async" />
+              <figcaption>Prancha A-01 · implantação, corte e quadro de áreas</figcaption>
+            </figure>
+          </div>
+          <p class="casa-links">
+            <a class="text-link" href="assets/casa-vitrine-pranchas.pdf" target="_blank" rel="noopener">Ver as 9 pranchas de arquitetura em PDF</a>
+            <a class="text-link" href="assets/casa-vitrine.hestia.json" download>Baixar o projeto de exemplo</a>
+          </p>
         </div>
       </section>
 
@@ -682,43 +733,22 @@
               <h2>Feito no Hestia.</h2>
             </div>
             <p class="lede small">
-              Capturas do app rodando, com o modelo aberto. Sem maquete comprada, sem pós-produção.
+              Pranchas exportadas e vista 3D da Casa Vitrine, direto do Hestia. Sem maquete comprada, sem pós-produção.
             </p>
           </header>
 
-          <div class="gallery">
+          <div class="gallery gallery-desenho">
             <figure class="gallery-item gallery-wide reveal" data-reveal>
-              <img
-                src="assets/corte.png"
-                width="1600"
-                height="773"
-                alt="Corte do projeto de exemplo no Hestia, gerado do modelo com linha oculta e cotas."
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>Corte · gerado do modelo, com linha oculta</figcaption>
+              <img src="assets/casa-corte-longo.webp" width="1600" height="1000" alt="Corte longitudinal da Casa Vitrine pela escada, com terreno e piscina." loading="lazy" decoding="async" />
+              <figcaption>Corte AA · escada, pé-direito duplo e piscina</figcaption>
             </figure>
             <figure class="gallery-item reveal" data-reveal data-delay="1">
-              <img
-                src="assets/elevacao.png"
-                width="1596"
-                height="774"
-                alt="Elevação do projeto de exemplo no Hestia, gerada do mesmo modelo."
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>Elevação · gerada do mesmo modelo</figcaption>
+              <img src="assets/casa-fachada.webp" width="1600" height="1000" alt="Fachada norte da Casa Vitrine, voltada para a piscina." loading="lazy" decoding="async" />
+              <figcaption>Fachada norte · gerada do mesmo modelo</figcaption>
             </figure>
             <figure class="gallery-item gallery-full reveal" data-reveal>
-              <img
-                src="assets/3d-perspectiva.png"
-                width="1048"
-                height="539"
-                alt="Modelo 3D do Hestia com sombras e cobertura de telha: paredes, janelas e portas do projeto de exemplo."
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>3D · sombras, sol e estilos — o mesmo modelo da planta</figcaption>
+              <img src="assets/casa-3d.webp" width="1600" height="1000" alt="Modelo 3D da Casa Vitrine com terreno, rua, árvores e piscina." loading="lazy" decoding="async" />
+              <figcaption>3D · o mesmo modelo da planta</figcaption>
             </figure>
           </div>
         </div>
@@ -1103,7 +1133,7 @@
               <p>
                 No seu computador: o projeto é um arquivo <code>.hestia.json</code> e o Hestia também guarda
                 um autosave no navegador. Quer começar de um exemplo?
-                <a class="text-link" href="assets/casa-terrea-2-quartos.hestia.json" download>
+                <a class="text-link" href="assets/casa-vitrine.hestia.json" download>
                   Baixe este projeto de exemplo
                 </a>
                 e abra em Arquivo → Abrir.

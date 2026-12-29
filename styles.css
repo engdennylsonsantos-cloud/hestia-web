@@ -2438,3 +2438,10 @@ code {
     grid-column: 1 / -1 !important;
   }
 }
+
+/* Casa Vitrine: desenhos em fundo branco aparecem inteiros. */
+.gallery-desenho .gallery-item img { height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center; background: #fff; }
+.gallery-desenho .gallery-item { grid-column: span 6; }
+.gallery-desenho .gallery-full { grid-column: span 12; }
+.casa-links { display: flex; flex-wrap: wrap; gap: 14px 30px; margin: 28px 0 0; }
+@media (max-width: 760px) { .gallery-desenho .gallery-item { grid-column: span 12; } }

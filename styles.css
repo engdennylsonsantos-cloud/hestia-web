@@ -2266,29 +2266,11 @@ code {
 .dl-list .dl-links { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; gap: 6px 16px; margin-top: 10px; font-size: 13px; }
 
 /* ---------- IFC validado ---------- */
+/* O símbolo do IFC vai sem alteração, sobre fundo branco. */
 .ifc-icone,
 .ifc-selo-icone {
   flex: none;
-  overflow: visible;
-}
-
-.ifc-folha {
-  fill: var(--ember-soft);
-  stroke: var(--ember);
-  stroke-width: 2.5;
-}
-
-.ifc-dobra {
-  fill: none;
-  stroke: var(--ember);
-  stroke-width: 2.5;
-}
-
-.ifc-icone text,
-.ifc-selo-icone text {
-  fill: var(--paper);
-  font: 600 20px var(--sans);
-  letter-spacing: 0.02em;
+  background: #fff;
 }
 
 .ifc-selo {
@@ -2319,7 +2301,9 @@ code {
 }
 
 .ifc-selo-icone {
-  width: 34px;
+  width: 92px;
+  padding: 7px 8px;
+  border-radius: 8px;
 }
 
 .ifc-painel {
@@ -2336,7 +2320,9 @@ code {
 }
 
 .ifc-icone {
-  width: clamp(96px, 14vw, 176px);
+  width: clamp(200px, 26vw, 330px);
+  padding: clamp(16px, 2vw, 28px);
+  border-radius: 16px;
 }
 
 .ifc-placar {

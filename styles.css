@@ -1230,9 +1230,91 @@ code {
 
 .apoie-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(18px, 2.4vw, 28px);
   align-items: stretch;
+}
+
+.intl-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(28px, 3.4vw, 46px);
+  border: 1px solid rgba(255, 106, 61, 0.32);
+  border-radius: 20px;
+  background: radial-gradient(70% 90% at 92% 8%, rgba(255, 106, 61, 0.16), transparent 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+}
+
+.intl-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.intl-titulo {
+  margin: 2px 0 0;
+  font-size: clamp(32px, 3.3vw, 46px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+}
+
+.intl-titulo em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--ember-2);
+}
+
+.intl-texto {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.intl-texto strong {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.intl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 2px;
+}
+
+.intl-nota {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.intl-pt {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted-2);
 }
 
 .doar-panel {
@@ -1240,7 +1322,7 @@ code {
   overflow: hidden;
   display: grid;
   justify-items: center;
-  align-content: center;
+  align-content: start;
   padding: clamp(26px, 2.8vw, 34px);
   border-radius: 20px;
   background: var(--paper);
@@ -1353,9 +1435,8 @@ code {
 .participar {
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(24px, 2.8vw, 34px);
+  margin-top: clamp(18px, 2.4vw, 28px);
+  padding: clamp(22px, 2.4vw, 30px);
   border: 1px solid var(--line);
   border-radius: 20px;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
@@ -1365,7 +1446,7 @@ code {
   display: flex;
   align-items: center;
   gap: 9px;
-  margin-bottom: 8px;
+  margin-bottom: 16px;
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 500;
@@ -1375,31 +1456,39 @@ code {
 }
 
 .participar-lista {
-  flex: 1;
-  margin: 4px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.participar-lista li + li {
-  border-top: 1px solid var(--line-soft);
+.participar-lista li {
+  display: flex;
 }
 
 .participar-lista a {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) 16px;
-  gap: 14px;
-  align-items: start;
-  padding: 16px 6px;
-  border-radius: 10px;
-  transition: background 0.2s;
+  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-areas: 'ico seta' 'texto texto';
+  grid-template-rows: auto 1fr;
+  gap: 12px 10px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.018);
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .participar-lista a:hover {
-  background: rgba(244, 239, 230, 0.035);
+  background: rgba(244, 239, 230, 0.045);
+  border-color: rgba(244, 239, 230, 0.18);
 }
 
 .participar-ico {
+  grid-area: ico;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1422,8 +1511,10 @@ code {
 }
 
 .participar-texto {
+  grid-area: texto;
   display: grid;
-  gap: 3px;
+  align-content: start;
+  gap: 4px;
 }
 
 .participar-tag {
@@ -1435,22 +1526,24 @@ code {
 }
 
 .participar-texto strong {
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 500;
   letter-spacing: -0.012em;
   color: var(--paper);
 }
 
 .participar-texto > span:last-child {
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.5;
   color: var(--muted);
 }
 
 .participar-seta {
+  grid-area: seta;
+  justify-self: end;
+  align-self: center;
   width: 15px;
   height: 15px;
-  margin-top: 12px;
   fill: none;
   stroke: var(--muted-2);
   stroke-width: 1.6;
@@ -1465,8 +1558,8 @@ code {
 }
 
 .participar-nota {
-  margin: 14px 0 0;
-  padding-top: 16px;
+  margin: 16px 0 0;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
   font-size: 12.5px;
   line-height: 1.55;
@@ -1892,10 +1985,8 @@ code {
     grid-template-columns: 1fr;
   }
 
-  .doar-panel {
-    width: 100%;
-    max-width: 560px;
-    justify-self: center;
+  .participar-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .split-media {
@@ -1974,6 +2065,10 @@ code {
 @media (max-width: 760px) {
   .header-inner {
     height: 68px;
+  }
+
+  .participar-lista {
+    grid-template-columns: 1fr;
   }
 
   .mobile-menu {

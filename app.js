@@ -465,4 +465,56 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') fechar();
   });
+
+  /* Apoie: copiar Pix (copia e cola ou chave) */
+  (() => {
+    const botoes = document.querySelectorAll('[data-copiar-pix]');
+    if (!botoes.length) return;
+
+    const copiar = async (texto) => {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(texto);
+        return;
+      }
+      const campo = document.createElement('textarea');
+      campo.value = texto;
+      campo.setAttribute('readonly', '');
+      campo.style.position = 'fixed';
+      campo.style.opacity = '0';
+      document.body.appendChild(campo);
+      campo.select();
+      const ok = document.execCommand('copy');
+      campo.remove();
+      if (!ok) throw new Error('copy falhou');
+    };
+
+    botoes.forEach((botao) => {
+      const painel = botao.closest('.doar-panel');
+      const status = painel && painel.querySelector('[data-copiar-status]');
+      const chaveEl = painel && painel.querySelector('[data-pix-chave]');
+      let timer = 0;
+
+      botao.addEventListener('click', async () => {
+        const tipo = botao.dataset.copiarPix;
+        const texto =
+          tipo === 'copia' ? botao.dataset.pixCopiaCola : chaveEl ? chaveEl.textContent.trim() : '';
+        if (!texto) return;
+        try {
+          await copiar(texto);
+          if (status) {
+            status.textContent =
+              tipo === 'copia'
+                ? 'Pix copia e cola copiado. Cole no seu banco.'
+                : 'Chave Pix copiada.';
+          }
+        } catch {
+          if (status) status.textContent = 'Não foi possível copiar. Selecione o texto e copie à mão.';
+        }
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          if (status) status.textContent = '';
+        }, 4000);
+      });
+    });
+  })();
 })();
